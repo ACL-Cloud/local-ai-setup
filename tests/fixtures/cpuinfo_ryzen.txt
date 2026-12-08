@@ -1,0 +1,18 @@
+processor	: 0
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7700X 8-Core Processor
+physical id	: 0
+core id		: 0
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sse sse2 ssse3 fma sse4_1 sse4_2 avx avx2 avx512f avx512dq avx512bw
+processor	: 1
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7700X 8-Core Processor
+physical id	: 0
+core id		: 1
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sse sse2 ssse3 fma sse4_1 sse4_2 avx avx2 avx512f avx512dq avx512bw
+processor	: 2
+vendor_id	: AuthenticAMD
+model name	: AMD Ryzen 7 7700X 8-Core Processor
+physical id	: 0
+core id		: 0
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sse sse2 ssse3 fma sse4_1 sse4_2 avx avx2 avx512f avx512dq avx512bw
