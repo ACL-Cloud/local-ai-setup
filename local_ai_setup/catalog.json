@@ -1,77 +1,744 @@
 {
-  "last_updated": "2026-12-08",
-  "source": "https://ollama.com/library",
-  "notes": "download_gb = size of the default (Q4) tag on ollama.com. usage_gb = memory use shown by ollama.com at the default context when listed, otherwise null (estimated). params_b / active_b in billions (moe = Mixture-of-Experts, only active_b are read per token). layers = transformer blocks (used for num_gpu). kv_gb_per_1k = rough KV-cache growth per 1024 tokens of context (f16). quality = relative ranking inside this catalogue (0-100), not a benchmark score.",
-  "models": [
-    {"tag": "qwen3.8:latest", "name": "Qwen 3.8 27B", "params_b": 27, "active_b": 27, "download_gb": 18, "usage_gb": null, "max_ctx": 262144, "layers": 64, "kv_gb_per_1k": 0.065, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 84,
-     "note": {"en": "Newest Qwen dense model. Strong at code, research and agent work.", "fr": "Dernier modèle dense Qwen. Très bon en code, recherche et agents."}},
-
-    {"tag": "qwen3.6:27b", "name": "Qwen 3.6 27B", "params_b": 27, "active_b": 27, "download_gb": 18, "usage_gb": 19, "max_ctx": 262144, "layers": 64, "kv_gb_per_1k": 0.065, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 80,
-     "note": {"en": "Dense 27B, good all-rounder with agentic coding upgrades.", "fr": "Dense 27B, polyvalent, progrès en code agentique."}},
-    {"tag": "qwen3.6:27b-coding", "name": "Qwen 3.6 27B Coding", "params_b": 27, "active_b": 27, "download_gb": 18, "usage_gb": 19, "max_ctx": 262144, "layers": 64, "kv_gb_per_1k": 0.065, "uses": ["coding"], "quality": 81,
-     "note": {"en": "Coding-tuned variant of Qwen 3.6 27B.", "fr": "Variante de Qwen 3.6 27B réglée pour le code."}},
-    {"tag": "qwen3.6:35b-a3b", "moe": true, "name": "Qwen 3.6 35B-A3B", "params_b": 35, "active_b": 3, "download_gb": 23, "usage_gb": null, "max_ctx": 262144, "layers": 40, "kv_gb_per_1k": 0.02, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 77,
-     "note": {"en": "Mixture-of-Experts: only 3B active per token, so it stays quick on CPU or with partial GPU offload.", "fr": "Mixture-of-Experts : 3B actifs par token, reste rapide sur CPU ou en déchargement partiel."}},
-    {"tag": "qwen3.6:35b-a3b-coding", "moe": true, "name": "Qwen 3.6 35B-A3B Coding", "params_b": 35, "active_b": 3, "download_gb": 23, "usage_gb": 24, "max_ctx": 262144, "layers": 40, "kv_gb_per_1k": 0.02, "uses": ["coding"], "quality": 78,
-     "note": {"en": "Coding variant of the 35B MoE. Fast for its size.", "fr": "Variante code du MoE 35B. Rapide pour sa taille."}},
-
-    {"tag": "qwen3.5:0.8b", "name": "Qwen 3.5 0.8B", "params_b": 0.8, "active_b": 0.8, "download_gb": 1.2, "usage_gb": 1.3, "max_ctx": 262144, "layers": 24, "kv_gb_per_1k": 0.012, "uses": ["chat", "vision", "small"], "quality": 20,
-     "note": {"en": "Tiny and fast. Fine for simple tasks and old laptops.", "fr": "Minuscule et rapide. Pour les tâches simples et les vieux portables."}},
-    {"tag": "qwen3.5:2b", "name": "Qwen 3.5 2B", "params_b": 2, "active_b": 2, "download_gb": 2.7, "usage_gb": 3.1, "max_ctx": 262144, "layers": 24, "kv_gb_per_1k": 0.016, "uses": ["chat", "vision", "small"], "quality": 31,
-     "note": {"en": "Small multimodal model, answers quickly on any machine.", "fr": "Petit modèle multimodal, répond vite sur toute machine."}},
-    {"tag": "qwen3.5:4b", "name": "Qwen 3.5 4B", "params_b": 4, "active_b": 4, "download_gb": 3.3, "usage_gb": 4.0, "max_ctx": 262144, "layers": 32, "kv_gb_per_1k": 0.032, "uses": ["chat", "reasoning", "vision", "small"], "quality": 43,
-     "note": {"en": "Best quality under 4 GB. A good default for 8 GB machines.", "fr": "Meilleure qualité sous 4 Go. Bon choix pour 8 Go de RAM."}},
-    {"tag": "qwen3.5:latest", "name": "Qwen 3.5 9B", "params_b": 9, "active_b": 9, "download_gb": 6.6, "usage_gb": 7.6, "max_ctx": 262144, "layers": 32, "kv_gb_per_1k": 0.032, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 58,
-     "note": {"en": "Solid everyday model for 8-12 GB GPUs and 16 GB Macs.", "fr": "Modèle du quotidien pour GPU 8-12 Go et Mac 16 Go."}},
-    {"tag": "qwen3.5:27b", "name": "Qwen 3.5 27B", "params_b": 27, "active_b": 27, "download_gb": 17, "usage_gb": 20, "max_ctx": 262144, "layers": 64, "kv_gb_per_1k": 0.065, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 75,
-     "note": {"en": "Dense 27B. Needs a 24 GB GPU or a 32 GB Mac to be fast.", "fr": "Dense 27B. Un GPU 24 Go ou un Mac 32 Go pour aller vite."}},
-    {"tag": "qwen3.5:35b-a3b", "moe": true, "name": "Qwen 3.5 35B-A3B", "params_b": 35, "active_b": 3, "download_gb": 22, "usage_gb": null, "max_ctx": 262144, "layers": 40, "kv_gb_per_1k": 0.02, "uses": ["chat", "reasoning", "vision"], "quality": 72,
-     "note": {"en": "MoE with 3B active parameters. Good on 32 GB RAM machines without a big GPU.", "fr": "MoE à 3B actifs. Bien sur 32 Go de RAM sans gros GPU."}},
-    {"tag": "qwen3.5:122b-a10b", "moe": true, "name": "Qwen 3.5 122B-A10B", "params_b": 122, "active_b": 10, "download_gb": 81, "usage_gb": null, "max_ctx": 262144, "layers": 48, "kv_gb_per_1k": 0.03, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 87,
-     "note": {"en": "Large MoE for 96-128 GB workstations and Macs.", "fr": "Grand MoE pour stations et Mac de 96 à 128 Go."}},
-
-    {"tag": "gemma4:e2b", "name": "Gemma 4 E2B", "params_b": 5.1, "active_b": 2.3, "download_gb": 4.6, "usage_gb": 7.5, "max_ctx": 131072, "layers": 35, "kv_gb_per_1k": 0.02, "uses": ["chat", "vision", "small"], "quality": 36,
-     "note": {"en": "Edge model (2B effective), reads images and audio.", "fr": "Modèle embarqué (2B effectifs), lit images et audio."}},
-    {"tag": "gemma4:latest", "name": "Gemma 4 E4B", "params_b": 8, "active_b": 4.5, "download_gb": 6.6, "usage_gb": 9.5, "max_ctx": 131072, "layers": 42, "kv_gb_per_1k": 0.03, "uses": ["chat", "vision"], "quality": 50,
-     "note": {"en": "Edge model (4B effective) with vision and audio input.", "fr": "Modèle embarqué (4B effectifs), entrée image et audio."}},
-    {"tag": "gemma4:12b", "name": "Gemma 4 12B", "params_b": 12, "active_b": 12, "download_gb": 7.7, "usage_gb": 8.0, "max_ctx": 262144, "layers": 48, "kv_gb_per_1k": 0.05, "uses": ["chat", "reasoning", "vision"], "quality": 62,
-     "note": {"en": "Fits a 12 GB GPU with room for context. Good writing quality.", "fr": "Tient dans un GPU 12 Go avec du contexte. Bonne rédaction."}},
-    {"tag": "gemma4:26b-a4b", "moe": true, "name": "Gemma 4 26B-A4B", "params_b": 25.2, "active_b": 3.8, "download_gb": 16, "usage_gb": 19, "max_ctx": 262144, "layers": 30, "kv_gb_per_1k": 0.04, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 74,
-     "note": {"en": "MoE with 3.8B active. Runs well split between a mid-range GPU and RAM.", "fr": "MoE à 3,8B actifs. Tourne bien partagé entre un GPU moyen et la RAM."}},
-    {"tag": "gemma4:31b", "name": "Gemma 4 31B", "params_b": 30.7, "active_b": 30.7, "download_gb": 19, "usage_gb": 20, "max_ctx": 262144, "layers": 60, "kv_gb_per_1k": 0.08, "uses": ["chat", "coding", "reasoning", "vision"], "quality": 79,
-     "note": {"en": "Dense 31B. Best Gemma for a 24 GB GPU.", "fr": "Dense 31B. Le meilleur Gemma pour un GPU 24 Go."}},
-
-    {"tag": "gpt-oss:latest", "moe": true, "name": "gpt-oss 20B", "params_b": 21, "active_b": 3.6, "download_gb": 14, "usage_gb": null, "max_ctx": 131072, "layers": 24, "kv_gb_per_1k": 0.025, "uses": ["chat", "coding", "reasoning"], "quality": 68,
-     "note": {"en": "OpenAI open-weight MoE (3.6B active). Strong reasoning, fast even when partly on CPU.", "fr": "MoE open-weight d'OpenAI (3,6B actifs). Bon raisonnement, rapide même en partie sur CPU."}},
-    {"tag": "gpt-oss:120b", "moe": true, "name": "gpt-oss 120B", "params_b": 117, "active_b": 5.1, "download_gb": 65, "usage_gb": null, "max_ctx": 131072, "layers": 36, "kv_gb_per_1k": 0.036, "uses": ["chat", "coding", "reasoning"], "quality": 85,
-     "note": {"en": "Large MoE (5.1B active) for 80 GB+ of memory.", "fr": "Grand MoE (5,1B actifs) pour 80 Go de mémoire et plus."}},
-
-    {"tag": "qwen3:4b", "name": "Qwen3 4B", "params_b": 4, "active_b": 4, "download_gb": 2.5, "usage_gb": null, "max_ctx": 262144, "layers": 36, "kv_gb_per_1k": 0.14, "uses": ["chat", "reasoning", "small"], "quality": 40,
-     "note": {"en": "Compact text model with a thinking mode.", "fr": "Modèle texte compact avec mode réflexion."}},
-    {"tag": "qwen3:30b-a3b", "moe": true, "name": "Qwen3 30B-A3B", "params_b": 30.5, "active_b": 3.3, "download_gb": 19, "usage_gb": null, "max_ctx": 262144, "layers": 48, "kv_gb_per_1k": 0.094, "uses": ["chat", "reasoning"], "quality": 66,
-     "note": {"en": "Earlier Qwen MoE, still quick on CPU.", "fr": "MoE Qwen précédent, toujours rapide sur CPU."}},
-    {"tag": "qwen3-coder:latest", "moe": true, "name": "Qwen3-Coder 30B-A3B", "params_b": 30.5, "active_b": 3.3, "download_gb": 19, "usage_gb": null, "max_ctx": 262144, "layers": 48, "kv_gb_per_1k": 0.094, "uses": ["coding"], "quality": 70,
-     "note": {"en": "Coding MoE built for long context and agent tools.", "fr": "MoE de code pensé pour le long contexte et les outils agents."}},
-
-    {"tag": "deepseek-r1:7b", "name": "DeepSeek-R1 7B", "params_b": 7.6, "active_b": 7.6, "download_gb": 4.7, "usage_gb": null, "max_ctx": 131072, "layers": 28, "kv_gb_per_1k": 0.055, "uses": ["reasoning"], "quality": 40,
-     "note": {"en": "Distilled reasoning model. Thinks step by step before answering.", "fr": "Modèle de raisonnement distillé. Réfléchit avant de répondre."}},
-    {"tag": "deepseek-r1:14b", "name": "DeepSeek-R1 14B", "params_b": 14.8, "active_b": 14.8, "download_gb": 9.0, "usage_gb": null, "max_ctx": 131072, "layers": 48, "kv_gb_per_1k": 0.19, "uses": ["reasoning"], "quality": 52,
-     "note": {"en": "Larger distilled reasoning model for 12-16 GB GPUs.", "fr": "Raisonnement distillé plus grand, pour GPU 12-16 Go."}},
-
-    {"tag": "phi4-mini:latest", "name": "Phi-4 mini 3.8B", "params_b": 3.8, "active_b": 3.8, "download_gb": 2.5, "usage_gb": null, "max_ctx": 131072, "layers": 32, "kv_gb_per_1k": 0.125, "uses": ["chat", "reasoning", "small"], "quality": 32,
-     "note": {"en": "Microsoft small model, good at math and instructions.", "fr": "Petit modèle Microsoft, bon en maths et consignes."}},
-    {"tag": "lfm3:latest", "name": "LFM3 1.7B", "params_b": 1.7, "active_b": 1.7, "download_gb": 1.1, "usage_gb": 1.7, "max_ctx": 262144, "layers": 24, "kv_gb_per_1k": 0.01, "uses": ["chat", "small"], "quality": 29,
-     "note": {"en": "Hybrid model built for laptops: very low memory for long contexts.", "fr": "Modèle hybride pour portables : très peu de mémoire en long contexte."}},
-    {"tag": "llama3.2:latest", "name": "Llama 3.2 3B", "params_b": 3.2, "active_b": 3.2, "download_gb": 2.0, "usage_gb": null, "max_ctx": 131072, "layers": 28, "kv_gb_per_1k": 0.11, "uses": ["chat", "small"], "quality": 26,
-     "note": {"en": "Meta small model, widely supported by tools.", "fr": "Petit modèle Meta, pris en charge partout."}},
-    {"tag": "llama3.2:1b", "name": "Llama 3.2 1B", "params_b": 1.2, "active_b": 1.2, "download_gb": 1.3, "usage_gb": null, "max_ctx": 131072, "layers": 16, "kv_gb_per_1k": 0.031, "uses": ["chat", "small"], "quality": 17,
-     "note": {"en": "Very small, for quick tests and weak hardware.", "fr": "Très petit, pour tester vite ou du matériel faible."}},
-    {"tag": "gemma3:1b", "name": "Gemma 3 1B", "params_b": 1, "active_b": 1, "download_gb": 0.806, "usage_gb": null, "max_ctx": 32768, "layers": 26, "kv_gb_per_1k": 0.02, "uses": ["chat", "small"], "quality": 15,
-     "note": {"en": "Under 1 GB. Runs on almost anything.", "fr": "Moins de 1 Go. Tourne presque partout."}},
-
-    {"tag": "qwen3-embedding:0.6b", "name": "Qwen3 Embedding 0.6B", "params_b": 0.6, "active_b": 0.6, "download_gb": 0.639, "usage_gb": null, "max_ctx": 32768, "layers": 28, "kv_gb_per_1k": 0.11, "uses": ["embeddings"], "quality": 60,
-     "note": {"en": "Multilingual embeddings for search and RAG.", "fr": "Embeddings multilingues pour la recherche et le RAG."}},
-    {"tag": "nomic-embed-text:latest", "name": "nomic-embed-text", "params_b": 0.137, "active_b": 0.137, "download_gb": 0.274, "usage_gb": null, "max_ctx": 2048, "layers": 12, "kv_gb_per_1k": 0.04, "uses": ["embeddings"], "quality": 45,
-     "note": {"en": "Small, fast English embeddings. Default in many RAG tools.", "fr": "Embeddings anglais petits et rapides. Par défaut dans beaucoup d'outils RAG."}}
-  ]
+ "last_updated": "2026-12-08",
+ "source": "https://ollama.com/library",
+ "notes": "download_gb = size of the default (Q4) tag on ollama.com. usage_gb = memory use shown by ollama.com at the default context when listed, otherwise null (estimated). params_b / active_b in billions (moe = Mixture-of-Experts, only active_b are read per token). layers = transformer blocks (used for num_gpu). kv_gb_per_1k = rough KV-cache growth per 1024 tokens of context (f16). quality = relative ranking inside this catalogue (0-100), not a benchmark score. slow_without_avx2 = hybrid architecture measured about 2x slower than a plain transformer of the same size on CPUs without AVX2.",
+ "models": [
+  {
+   "tag": "qwen3.8:latest",
+   "name": "Qwen 3.8 27B",
+   "params_b": 27,
+   "active_b": 27,
+   "download_gb": 18,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 64,
+   "kv_gb_per_1k": 0.065,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 84,
+   "note": {
+    "en": "Newest Qwen dense model. Strong at code, research and agent work.",
+    "fr": "Dernier modèle dense Qwen. Très bon en code, recherche et agents."
+   }
+  },
+  {
+   "tag": "qwen3.6:27b",
+   "name": "Qwen 3.6 27B",
+   "params_b": 27,
+   "active_b": 27,
+   "download_gb": 18,
+   "usage_gb": 19,
+   "max_ctx": 262144,
+   "layers": 64,
+   "kv_gb_per_1k": 0.065,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 80,
+   "note": {
+    "en": "Dense 27B, good all-rounder with agentic coding upgrades.",
+    "fr": "Dense 27B, polyvalent, progrès en code agentique."
+   }
+  },
+  {
+   "tag": "qwen3.6:27b-coding",
+   "name": "Qwen 3.6 27B Coding",
+   "params_b": 27,
+   "active_b": 27,
+   "download_gb": 18,
+   "usage_gb": 19,
+   "max_ctx": 262144,
+   "layers": 64,
+   "kv_gb_per_1k": 0.065,
+   "uses": [
+    "coding"
+   ],
+   "quality": 81,
+   "note": {
+    "en": "Coding-tuned variant of Qwen 3.6 27B.",
+    "fr": "Variante de Qwen 3.6 27B réglée pour le code."
+   }
+  },
+  {
+   "tag": "qwen3.6:35b-a3b",
+   "moe": true,
+   "name": "Qwen 3.6 35B-A3B",
+   "params_b": 35,
+   "active_b": 3,
+   "download_gb": 23,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 40,
+   "kv_gb_per_1k": 0.02,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 77,
+   "note": {
+    "en": "Mixture-of-Experts: only 3B active per token, so it stays quick on CPU or with partial GPU offload.",
+    "fr": "Mixture-of-Experts : 3B actifs par token, reste rapide sur CPU ou en déchargement partiel."
+   }
+  },
+  {
+   "tag": "qwen3.6:35b-a3b-coding",
+   "moe": true,
+   "name": "Qwen 3.6 35B-A3B Coding",
+   "params_b": 35,
+   "active_b": 3,
+   "download_gb": 23,
+   "usage_gb": 24,
+   "max_ctx": 262144,
+   "layers": 40,
+   "kv_gb_per_1k": 0.02,
+   "uses": [
+    "coding"
+   ],
+   "quality": 78,
+   "note": {
+    "en": "Coding variant of the 35B MoE. Fast for its size.",
+    "fr": "Variante code du MoE 35B. Rapide pour sa taille."
+   }
+  },
+  {
+   "tag": "qwen3.5:0.8b",
+   "name": "Qwen 3.5 0.8B",
+   "params_b": 0.8,
+   "active_b": 0.8,
+   "download_gb": 1.2,
+   "usage_gb": 1.3,
+   "max_ctx": 262144,
+   "layers": 24,
+   "kv_gb_per_1k": 0.012,
+   "uses": [
+    "chat",
+    "vision",
+    "small"
+   ],
+   "quality": 20,
+   "note": {
+    "en": "Tiny and fast. Fine for simple tasks and old laptops.",
+    "fr": "Minuscule et rapide. Pour les tâches simples et les vieux portables."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:2b",
+   "name": "Qwen 3.5 2B",
+   "params_b": 2,
+   "active_b": 2,
+   "download_gb": 2.7,
+   "usage_gb": 3.1,
+   "max_ctx": 262144,
+   "layers": 24,
+   "kv_gb_per_1k": 0.016,
+   "uses": [
+    "chat",
+    "vision",
+    "small"
+   ],
+   "quality": 31,
+   "note": {
+    "en": "Small multimodal model, answers quickly on any machine.",
+    "fr": "Petit modèle multimodal, répond vite sur toute machine."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:4b",
+   "name": "Qwen 3.5 4B",
+   "params_b": 4,
+   "active_b": 4,
+   "download_gb": 3.3,
+   "usage_gb": 4.0,
+   "max_ctx": 262144,
+   "layers": 32,
+   "kv_gb_per_1k": 0.032,
+   "uses": [
+    "chat",
+    "reasoning",
+    "vision",
+    "small"
+   ],
+   "quality": 43,
+   "note": {
+    "en": "Best quality under 4 GB. A good default for 8 GB machines.",
+    "fr": "Meilleure qualité sous 4 Go. Bon choix pour 8 Go de RAM."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:latest",
+   "name": "Qwen 3.5 9B",
+   "params_b": 9,
+   "active_b": 9,
+   "download_gb": 6.6,
+   "usage_gb": 7.6,
+   "max_ctx": 262144,
+   "layers": 32,
+   "kv_gb_per_1k": 0.032,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 58,
+   "note": {
+    "en": "Solid everyday model for 8-12 GB GPUs and 16 GB Macs.",
+    "fr": "Modèle du quotidien pour GPU 8-12 Go et Mac 16 Go."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:27b",
+   "name": "Qwen 3.5 27B",
+   "params_b": 27,
+   "active_b": 27,
+   "download_gb": 17,
+   "usage_gb": 20,
+   "max_ctx": 262144,
+   "layers": 64,
+   "kv_gb_per_1k": 0.065,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 75,
+   "note": {
+    "en": "Dense 27B. Needs a 24 GB GPU or a 32 GB Mac to be fast.",
+    "fr": "Dense 27B. Un GPU 24 Go ou un Mac 32 Go pour aller vite."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:35b-a3b",
+   "moe": true,
+   "name": "Qwen 3.5 35B-A3B",
+   "params_b": 35,
+   "active_b": 3,
+   "download_gb": 22,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 40,
+   "kv_gb_per_1k": 0.02,
+   "uses": [
+    "chat",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 72,
+   "note": {
+    "en": "MoE with 3B active parameters. Good on 32 GB RAM machines without a big GPU.",
+    "fr": "MoE à 3B actifs. Bien sur 32 Go de RAM sans gros GPU."
+   },
+   "slow_without_avx2": true
+  },
+  {
+   "tag": "qwen3.5:122b-a10b",
+   "moe": true,
+   "name": "Qwen 3.5 122B-A10B",
+   "params_b": 122,
+   "active_b": 10,
+   "download_gb": 81,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 48,
+   "kv_gb_per_1k": 0.03,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 87,
+   "note": {
+    "en": "Large MoE for 96-128 GB workstations and Macs.",
+    "fr": "Grand MoE pour stations et Mac de 96 à 128 Go."
+   }
+  },
+  {
+   "tag": "gemma4:e2b",
+   "name": "Gemma 4 E2B",
+   "params_b": 5.1,
+   "active_b": 2.3,
+   "download_gb": 4.6,
+   "usage_gb": 7.5,
+   "max_ctx": 131072,
+   "layers": 35,
+   "kv_gb_per_1k": 0.02,
+   "uses": [
+    "chat",
+    "vision",
+    "small"
+   ],
+   "quality": 36,
+   "note": {
+    "en": "Edge model (2B effective), reads images and audio.",
+    "fr": "Modèle embarqué (2B effectifs), lit images et audio."
+   }
+  },
+  {
+   "tag": "gemma4:latest",
+   "name": "Gemma 4 E4B",
+   "params_b": 8,
+   "active_b": 4.5,
+   "download_gb": 6.6,
+   "usage_gb": 9.5,
+   "max_ctx": 131072,
+   "layers": 42,
+   "kv_gb_per_1k": 0.03,
+   "uses": [
+    "chat",
+    "vision"
+   ],
+   "quality": 50,
+   "note": {
+    "en": "Edge model (4B effective) with vision and audio input.",
+    "fr": "Modèle embarqué (4B effectifs), entrée image et audio."
+   }
+  },
+  {
+   "tag": "gemma4:12b",
+   "name": "Gemma 4 12B",
+   "params_b": 12,
+   "active_b": 12,
+   "download_gb": 7.7,
+   "usage_gb": 8.0,
+   "max_ctx": 262144,
+   "layers": 48,
+   "kv_gb_per_1k": 0.05,
+   "uses": [
+    "chat",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 62,
+   "note": {
+    "en": "Fits a 12 GB GPU with room for context. Good writing quality.",
+    "fr": "Tient dans un GPU 12 Go avec du contexte. Bonne rédaction."
+   }
+  },
+  {
+   "tag": "gemma4:26b-a4b",
+   "moe": true,
+   "name": "Gemma 4 26B-A4B",
+   "params_b": 25.2,
+   "active_b": 3.8,
+   "download_gb": 16,
+   "usage_gb": 19,
+   "max_ctx": 262144,
+   "layers": 30,
+   "kv_gb_per_1k": 0.04,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 74,
+   "note": {
+    "en": "MoE with 3.8B active. Runs well split between a mid-range GPU and RAM.",
+    "fr": "MoE à 3,8B actifs. Tourne bien partagé entre un GPU moyen et la RAM."
+   }
+  },
+  {
+   "tag": "gemma4:31b",
+   "name": "Gemma 4 31B",
+   "params_b": 30.7,
+   "active_b": 30.7,
+   "download_gb": 19,
+   "usage_gb": 20,
+   "max_ctx": 262144,
+   "layers": 60,
+   "kv_gb_per_1k": 0.08,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning",
+    "vision"
+   ],
+   "quality": 79,
+   "note": {
+    "en": "Dense 31B. Best Gemma for a 24 GB GPU.",
+    "fr": "Dense 31B. Le meilleur Gemma pour un GPU 24 Go."
+   }
+  },
+  {
+   "tag": "gpt-oss:latest",
+   "moe": true,
+   "name": "gpt-oss 20B",
+   "params_b": 21,
+   "active_b": 3.6,
+   "download_gb": 14,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 24,
+   "kv_gb_per_1k": 0.025,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning"
+   ],
+   "quality": 68,
+   "note": {
+    "en": "OpenAI open-weight MoE (3.6B active). Strong reasoning, fast even when partly on CPU.",
+    "fr": "MoE open-weight d'OpenAI (3,6B actifs). Bon raisonnement, rapide même en partie sur CPU."
+   }
+  },
+  {
+   "tag": "gpt-oss:120b",
+   "moe": true,
+   "name": "gpt-oss 120B",
+   "params_b": 117,
+   "active_b": 5.1,
+   "download_gb": 65,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 36,
+   "kv_gb_per_1k": 0.036,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning"
+   ],
+   "quality": 85,
+   "note": {
+    "en": "Large MoE (5.1B active) for 80 GB+ of memory.",
+    "fr": "Grand MoE (5,1B actifs) pour 80 Go de mémoire et plus."
+   }
+  },
+  {
+   "tag": "qwen3:4b",
+   "name": "Qwen3 4B",
+   "params_b": 4,
+   "active_b": 4,
+   "download_gb": 2.5,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 36,
+   "kv_gb_per_1k": 0.14,
+   "uses": [
+    "chat",
+    "reasoning",
+    "small"
+   ],
+   "quality": 40,
+   "note": {
+    "en": "Compact text model with a thinking mode.",
+    "fr": "Modèle texte compact avec mode réflexion."
+   }
+  },
+  {
+   "usage_gb": null,
+   "uses": [
+    "chat",
+    "reasoning",
+    "small"
+   ],
+   "tag": "qwen3:1.7b",
+   "name": "Qwen 3 1.7B",
+   "params_b": 2.0,
+   "active_b": 2.0,
+   "download_gb": 1.4,
+   "max_ctx": 40960,
+   "layers": 28,
+   "kv_gb_per_1k": 0.11,
+   "quality": 27,
+   "note": {
+    "en": "Small and fast, still good at following instructions.",
+    "fr": "Petit et rapide, suit encore bien les consignes."
+   }
+  },
+  {
+   "usage_gb": null,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "tag": "qwen3:0.6b",
+   "name": "Qwen 3 0.6B",
+   "params_b": 0.6,
+   "active_b": 0.6,
+   "download_gb": 0.523,
+   "max_ctx": 40960,
+   "layers": 28,
+   "kv_gb_per_1k": 0.11,
+   "quality": 16,
+   "note": {
+    "en": "Very fast on any CPU. Short answers, simple tasks.",
+    "fr": "Très rapide sur n'importe quel CPU. Réponses courtes, tâches simples."
+   }
+  },
+  {
+   "usage_gb": null,
+   "uses": [
+    "chat",
+    "coding",
+    "reasoning"
+   ],
+   "tag": "qwen3:8b",
+   "name": "Qwen 3 8B",
+   "params_b": 8.2,
+   "active_b": 8.2,
+   "download_gb": 5.2,
+   "max_ctx": 40960,
+   "layers": 36,
+   "kv_gb_per_1k": 0.14,
+   "quality": 50,
+   "note": {
+    "en": "Solid all-rounder with optional thinking mode.",
+    "fr": "Polyvalent et solide, mode réflexion optionnel."
+   }
+  },
+  {
+   "tag": "qwen3:30b-a3b",
+   "moe": true,
+   "name": "Qwen3 30B-A3B",
+   "params_b": 30.5,
+   "active_b": 3.3,
+   "download_gb": 19,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 48,
+   "kv_gb_per_1k": 0.094,
+   "uses": [
+    "chat",
+    "reasoning"
+   ],
+   "quality": 66,
+   "note": {
+    "en": "Earlier Qwen MoE, still quick on CPU.",
+    "fr": "MoE Qwen précédent, toujours rapide sur CPU."
+   }
+  },
+  {
+   "tag": "qwen3-coder:latest",
+   "moe": true,
+   "name": "Qwen3-Coder 30B-A3B",
+   "params_b": 30.5,
+   "active_b": 3.3,
+   "download_gb": 19,
+   "usage_gb": null,
+   "max_ctx": 262144,
+   "layers": 48,
+   "kv_gb_per_1k": 0.094,
+   "uses": [
+    "coding"
+   ],
+   "quality": 70,
+   "note": {
+    "en": "Coding MoE built for long context and agent tools.",
+    "fr": "MoE de code pensé pour le long contexte et les outils agents."
+   }
+  },
+  {
+   "tag": "deepseek-r1:7b",
+   "name": "DeepSeek-R1 7B",
+   "params_b": 7.6,
+   "active_b": 7.6,
+   "download_gb": 4.7,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 28,
+   "kv_gb_per_1k": 0.055,
+   "uses": [
+    "reasoning"
+   ],
+   "quality": 40,
+   "note": {
+    "en": "Distilled reasoning model. Thinks step by step before answering.",
+    "fr": "Modèle de raisonnement distillé. Réfléchit avant de répondre."
+   }
+  },
+  {
+   "tag": "deepseek-r1:14b",
+   "name": "DeepSeek-R1 14B",
+   "params_b": 14.8,
+   "active_b": 14.8,
+   "download_gb": 9.0,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 48,
+   "kv_gb_per_1k": 0.19,
+   "uses": [
+    "reasoning"
+   ],
+   "quality": 52,
+   "note": {
+    "en": "Larger distilled reasoning model for 12-16 GB GPUs.",
+    "fr": "Raisonnement distillé plus grand, pour GPU 12-16 Go."
+   }
+  },
+  {
+   "tag": "phi4-mini:latest",
+   "name": "Phi-4 mini 3.8B",
+   "params_b": 3.8,
+   "active_b": 3.8,
+   "download_gb": 2.5,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 32,
+   "kv_gb_per_1k": 0.125,
+   "uses": [
+    "chat",
+    "reasoning",
+    "small"
+   ],
+   "quality": 32,
+   "note": {
+    "en": "Microsoft small model, good at math and instructions.",
+    "fr": "Petit modèle Microsoft, bon en maths et consignes."
+   }
+  },
+  {
+   "tag": "lfm3:latest",
+   "name": "LFM3 1.7B",
+   "params_b": 1.7,
+   "active_b": 1.7,
+   "download_gb": 1.1,
+   "usage_gb": 1.7,
+   "max_ctx": 262144,
+   "layers": 24,
+   "kv_gb_per_1k": 0.01,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "quality": 29,
+   "note": {
+    "en": "Hybrid model built for laptops: very low memory for long contexts.",
+    "fr": "Modèle hybride pour portables : très peu de mémoire en long contexte."
+   }
+  },
+  {
+   "tag": "llama3.2:latest",
+   "name": "Llama 3.2 3B",
+   "params_b": 3.2,
+   "active_b": 3.2,
+   "download_gb": 2.0,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 28,
+   "kv_gb_per_1k": 0.11,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "quality": 26,
+   "note": {
+    "en": "Meta small model, widely supported by tools.",
+    "fr": "Petit modèle Meta, pris en charge partout."
+   }
+  },
+  {
+   "tag": "llama3.2:1b",
+   "name": "Llama 3.2 1B",
+   "params_b": 1.2,
+   "active_b": 1.2,
+   "download_gb": 1.3,
+   "usage_gb": null,
+   "max_ctx": 131072,
+   "layers": 16,
+   "kv_gb_per_1k": 0.031,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "quality": 17,
+   "note": {
+    "en": "Very small, for quick tests and weak hardware.",
+    "fr": "Très petit, pour tester vite ou du matériel faible."
+   }
+  },
+  {
+   "tag": "gemma3:1b",
+   "name": "Gemma 3 1B",
+   "params_b": 1,
+   "active_b": 1,
+   "download_gb": 0.806,
+   "usage_gb": null,
+   "max_ctx": 32768,
+   "layers": 26,
+   "kv_gb_per_1k": 0.02,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "quality": 15,
+   "note": {
+    "en": "Under 1 GB. Runs on almost anything.",
+    "fr": "Moins de 1 Go. Tourne presque partout."
+   }
+  },
+  {
+   "usage_gb": null,
+   "uses": [
+    "chat",
+    "small"
+   ],
+   "tag": "gemma3:270m",
+   "name": "Gemma 3 270M",
+   "params_b": 0.27,
+   "active_b": 0.27,
+   "download_gb": 0.292,
+   "max_ctx": 32768,
+   "layers": 18,
+   "kv_gb_per_1k": 0.02,
+   "quality": 8,
+   "note": {
+    "en": "Tiny. Fastest option for classification or extraction, weak at open chat.",
+    "fr": "Minuscule. Le plus rapide pour classer ou extraire, faible en discussion libre."
+   }
+  },
+  {
+   "tag": "qwen3-embedding:0.6b",
+   "name": "Qwen3 Embedding 0.6B",
+   "params_b": 0.6,
+   "active_b": 0.6,
+   "download_gb": 0.639,
+   "usage_gb": null,
+   "max_ctx": 32768,
+   "layers": 28,
+   "kv_gb_per_1k": 0.11,
+   "uses": [
+    "embeddings"
+   ],
+   "quality": 60,
+   "note": {
+    "en": "Multilingual embeddings for search and RAG.",
+    "fr": "Embeddings multilingues pour la recherche et le RAG."
+   }
+  },
+  {
+   "tag": "nomic-embed-text:latest",
+   "name": "nomic-embed-text",
+   "params_b": 0.137,
+   "active_b": 0.137,
+   "download_gb": 0.274,
+   "usage_gb": null,
+   "max_ctx": 2048,
+   "layers": 12,
+   "kv_gb_per_1k": 0.04,
+   "uses": [
+    "embeddings"
+   ],
+   "quality": 45,
+   "note": {
+    "en": "Small, fast English embeddings. Default in many RAG tools.",
+    "fr": "Embeddings anglais petits et rapides. Par défaut dans beaucoup d'outils RAG."
+   }
+  }
+ ]
 }

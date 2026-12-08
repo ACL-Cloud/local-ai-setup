@@ -30,7 +30,7 @@ class CliTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("Apple M3 Pro", out)
             self.assertIn("runs fully on GPU", out)
-            self.assertIn("Best pick: gemma4:12b", out)
+            self.assertIn("Best pick: gemma4:latest", out)
             code, out = self.run_cli("--recommend", "--json", "--use", "coding", "--hardware", fh.name)
             self.assertEqual(json.loads(out)["use"], "coding")
         finally:

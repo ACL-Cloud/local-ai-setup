@@ -69,6 +69,7 @@ python3 local_ai_setup.py --no-browser --port 8080
 | `--use` | Filtre : `chat` (défaut), `coding`, `reasoning`, `vision`, `small`, `embeddings`, `all`. |
 | `--install MODELE` | Installe Ollama si besoin, télécharge `MODELE` et crée la copie réglée `-local`. |
 | `--yes` | Répond oui aux confirmations (installation d'Ollama). |
+| `--speed N` | Vitesse visée en tokens/s pour le choix (défaut 15, 0 = la meilleure qualité qui tient). |
 | `--max-ctx N` | Plafond pour `num_ctx`. |
 | `--hardware FICHIER` | Utilise un rapport JSON enregistré avec `--detect` au lieu de cette machine : préparer un autre PC, ou tester. |
 | `--no-browser`, `--port` | Options de l'interface web. |
@@ -112,7 +113,7 @@ Les GPU intégrés (Intel UHD/Iris, petites réserves des APU AMD) sont affiché
 - **Mémoire utilisable** : la VRAM moins une petite réserve pour le bureau ; la RAM moins 20 % (au moins 2 Go) pour le système. Sur Apple Silicon, le GPU peut utiliser environ 70 % de la mémoire unifiée (75 % à partir de 36 Go), la limite fixée par défaut par macOS. Plusieurs GPU d'un même constructeur s'additionnent.
 - **Placement** : « entièrement sur GPU » s'il tient dans la VRAM utilisable, « partagé GPU+CPU » si VRAM + RAM suffisent, « CPU seul » sans GPU utilisable, sinon « trop gros ».
 - **Vitesse** : générer un token revient à lire une fois les poids actifs, donc les tokens/s valent à peu près la bande passante mémoire divisée par les octets lus par token. La bande passante des GPU vient d'une table de cartes courantes (valeur par constructeur sinon), la RAM est comptée à environ 50 Go/s. Les modèles Mixture-of-Experts (MoE) ne lisent que leurs experts actifs (3B sur 35B pour `qwen3.6:35b-a3b`) : ils restent utilisables sur CPU ou partagés entre GPU et RAM, là où un modèle dense de 27B rame. Ce sont des estimations pour comparer, pas des benchmarks.
-- **Classement** : d'abord les modèles qui tiennent, puis ceux pour lesquels le disque suffit, puis ceux à une vitesse confortable (8 tokens/s ou plus), puis par qualité. Sans filtre, le premier choix est un modèle de discussion généraliste.
+- **Classement** : d'abord les modèles qui tiennent, puis ceux pour lesquels le disque suffit, puis ceux qui atteignent l'objectif de vitesse (15 tokens/s par défaut, `--speed N` pour le changer, 0 pour ne garder que la qualité), puis par qualité. Sur un CPU sans AVX2, les architectures hybrides (Qwen 3.5) sont comptées deux fois plus lentes, comme mesuré. Sans filtre, le premier choix est un modèle de discussion généraliste.
 - **num_ctx** : la plus grande taille standard (4K, 8K, 16K, 32K...) qui tient dans la mémoire restante, plafonnée à 32K sur GPU, 16K en partagé et 8K sur CPU, et jamais au-delà du maximum du modèle.
 - **num_gpu** : quand le modèle est partagé, le nombre de couches qui tiennent en VRAM après le cache KV et les tampons de calcul. Quand il tient entièrement, Ollama décide.
 
@@ -149,6 +150,9 @@ Mis à jour le **2026-12-08**. Les tailles sont celles des téléchargements par
 | Gemma 4 31B | `gemma4:31b` | 19 Go | 256K | dense | discussion, code, raisonnement, vision |
 | gpt-oss 20B | `gpt-oss:latest` | 14 Go | 128K | MoE, 3,6B actifs | discussion, code, raisonnement |
 | gpt-oss 120B | `gpt-oss:120b` | 65 Go | 128K | MoE, 5,1B actifs | discussion, code, raisonnement |
+| Qwen 3 8B | `qwen3:8b` | 5,2 Go | 40K | dense | discussion, code, raisonnement |
+| Qwen 3 1.7B | `qwen3:1.7b` | 1,4 Go | 40K | dense | discussion, raisonnement, petit |
+| Qwen 3 0.6B | `qwen3:0.6b` | 0,5 Go | 40K | dense | discussion, petit |
 | Qwen3 4B | `qwen3:4b` | 2,5 Go | 256K | dense | discussion, raisonnement, petit |
 | Qwen3 30B-A3B | `qwen3:30b-a3b` | 19 Go | 256K | MoE, 3,3B actifs | discussion, raisonnement |
 | Qwen3-Coder 30B-A3B | `qwen3-coder:latest` | 19 Go | 256K | MoE, 3,3B actifs | code |
@@ -159,6 +163,7 @@ Mis à jour le **2026-12-08**. Les tailles sont celles des téléchargements par
 | Llama 3.2 3B | `llama3.2:latest` | 2 Go | 128K | dense | discussion, petit |
 | Llama 3.2 1B | `llama3.2:1b` | 1,3 Go | 128K | dense | discussion, petit |
 | Gemma 3 1B | `gemma3:1b` | 0,8 Go | 32K | dense | discussion, petit |
+| Gemma 3 270M | `gemma3:270m` | 0,3 Go | 32K | dense | discussion, petit |
 | Qwen3 Embedding 0.6B | `qwen3-embedding:0.6b` | 0,6 Go | 32K | dense | embeddings |
 | nomic-embed-text | `nomic-embed-text:latest` | 0,3 Go | 2K | dense | embeddings |
 

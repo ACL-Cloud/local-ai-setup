@@ -31,6 +31,8 @@ def build_parser():
                         "(plan for another PC, or test)")
     p.add_argument("--json", action="store_true", help="with --recommend, print JSON instead of a table")
     p.add_argument("--install", metavar="MODEL", help="install Ollama if needed, pull MODEL and configure it")
+    p.add_argument("--speed", type=float, default=recommend.TARGET_TOKS, metavar="N",
+                   help="speed target in tokens/s for the pick (default %(default)s, 0 = best quality that fits)")
     p.add_argument("--max-ctx", type=int, metavar="N", help="upper bound for num_ctx (default depends on fit)")
     p.add_argument("--yes", "-y", action="store_true", help="answer yes to confirmations (installing Ollama)")
     p.add_argument("--no-browser", action="store_true", help="do not open the browser")
@@ -218,7 +220,7 @@ def main(argv=None):
         return 0
     if args.recommend:
         hw = hw_override or detect.detect()
-        result = recommend.recommend(hw, use=args.use, max_ctx=args.max_ctx)
+        result = recommend.recommend(hw, use=args.use, max_ctx=args.max_ctx, min_tps=args.speed)
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:

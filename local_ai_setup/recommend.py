@@ -30,7 +30,7 @@ CPU_BANDWIDTH_GBS = 50.0   # typical dual-channel DDR4/DDR5 desktop or laptop
 EFFICIENCY = 0.55          # share of theoretical bandwidth reached in practice
 SPLIT_PENALTY = 0.8        # GPU/CPU hand-offs cost something on every token
 MAX_TOKS = 150.0           # never promise more than this, whatever the bandwidth maths says
-COMFORT_TOKS = 8.0         # below this, reading speed starts to feel slow
+TARGET_TOKS = 15.0         # default speed target: below this a chat starts to feel slow
 
 # Approximate memory bandwidth (GB/s). Unknown cards fall back to the vendor default.
 GPU_BANDWIDTH = [
@@ -84,7 +84,8 @@ def machine_budget(hw):
 
     cpu_bw = CPU_BANDWIDTH_GBS
     if cpu.get("arch") == "x86_64" and cpu.get("avx2") is False:
-        cpu_bw *= 0.4
+        # Measured on a Xeon E5-2690 (no AVX2, DDR3): about 15 GB/s effective.
+        cpu_bw *= 0.5
         notes.append("no_avx2")
 
     chip = hw.get("apple_chip")
@@ -200,6 +201,8 @@ def choose_num_gpu(model, budget, fit, num_ctx):
 def estimate_tokens_per_second(model, budget, fit, num_gpu=None):
     weights = model["download_gb"]
     active = weights * float(model["active_b"]) / float(model["params_b"])
+    if model.get("slow_without_avx2") and "no_avx2" in budget.get("notes", ()) and fit != FIT_GPU:
+        active *= 2.0
     if fit == FIT_GPU:
         return EFFICIENCY * budget["gpu_bw"] / active
     if fit in (FIT_CPU, FIT_TOO_BIG) or budget["gpu_gb"] <= 0:
@@ -255,20 +258,20 @@ def evaluate(model, hw, budget=None, max_ctx=None):
     }
 
 
-def _sort_key(r):
-    """Sorted descending: models that fit, then enough disk, then a comfortable
-    speed, then quality. Models that do not fit are listed smallest first."""
+def _sort_key(r, min_tps=TARGET_TOKS):
+    """Sorted descending: models that fit, then enough disk, then those that reach
+    the speed target, then quality. Models that do not fit are listed smallest first."""
     fits = r["fit"] != FIT_TOO_BIG
     return (
         fits,
         r["disk_ok"],
-        fits and r["tokens_per_s"] >= COMFORT_TOKS,
+        fits and r["tokens_per_s"] >= min_tps,
         r["quality"] if fits else -r["memory_gb"],
         r["tokens_per_s"],
     )
 
 
-def recommend(hw, use=None, models=None, max_ctx=None):
+def recommend(hw, use=None, models=None, max_ctx=None, min_tps=TARGET_TOKS):
     """Return {"budget", "best", "results"} for a machine and a use-case filter.
 
     ``use`` is one of catalog.USES or None/"all". Embedding models only appear
@@ -280,7 +283,8 @@ def recommend(hw, use=None, models=None, max_ctx=None):
         pool = [m for m in models if "embeddings" not in m["uses"]]
     else:
         pool = [m for m in models if use in m["uses"]]
-    results = sorted((evaluate(m, hw, budget, max_ctx) for m in pool), key=_sort_key, reverse=True)
+    results = sorted((evaluate(m, hw, budget, max_ctx) for m in pool),
+                     key=lambda r: _sort_key(r, min_tps), reverse=True)
     # With no filter, the headline pick is a general chat model, not a coding-only variant.
     candidates = [r for r in results if "chat" in r["uses"]] if use in (None, "", "all") else results
     best = candidates[0] if candidates and candidates[0]["fit"] != FIT_TOO_BIG else None

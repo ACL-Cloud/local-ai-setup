@@ -72,6 +72,11 @@ class BudgetTest(unittest.TestCase):
         self.assertIn("ram_unknown", res["budget"]["notes"])
         self.assertIsNotNone(res["best"])
 
+    def test_hybrid_models_slower_without_avx2(self):
+        tags = by_tag(r.recommend(machine(16, avx2=False)))
+        # qwen3.5:0.8b measured at 8 tok/s where qwen3:0.6b does 27 (Xeon E5, no AVX2).
+        self.assertLess(tags["qwen3.5:0.8b"]["tokens_per_s"], tags["qwen3:0.6b"]["tokens_per_s"] / 2)
+
     def test_no_avx2_slows_cpu(self):
         self.assertLess(r.machine_budget(machine(16, avx2=False))["cpu_bw"], r.machine_budget(machine(16))["cpu_bw"])
 
@@ -81,8 +86,8 @@ class RankingTest(unittest.TestCase):
         res = r.recommend(LAPTOP_8GB)
         best = res["best"]
         self.assertEqual(best["fit"], r.FIT_CPU)
-        self.assertLessEqual(best["download_gb"], 4)
-        self.assertEqual(best["tag"], "qwen3.5:4b")
+        self.assertLessEqual(best["download_gb"], 2)
+        self.assertGreaterEqual(best["tokens_per_s"], r.TARGET_TOKS)
         tags = by_tag(res)
         self.assertEqual(tags["qwen3.5:27b"]["fit"], r.FIT_TOO_BIG)
         self.assertEqual(tags["gpt-oss:latest"]["fit"], r.FIT_TOO_BIG)
@@ -119,13 +124,19 @@ class RankingTest(unittest.TestCase):
         res = r.recommend(M3PRO_18GB)
         tags = by_tag(res)
         self.assertEqual(res["best"]["fit"], r.FIT_GPU)
-        self.assertEqual(res["best"]["tag"], "gemma4:12b")
+        self.assertEqual(res["best"]["tag"], "gemma4:latest")
+        self.assertGreaterEqual(res["best"]["tokens_per_s"], r.TARGET_TOKS)
         self.assertEqual(tags["qwen3.5:latest"]["fit"], r.FIT_GPU)
         self.assertEqual(tags["qwen3.6:27b"]["fit"], r.FIT_TOO_BIG)
         self.assertIsNone(tags["qwen3.5:latest"]["num_gpu"])
 
-    def test_64gb_cpu_only_prefers_moe(self):
+    def test_64gb_cpu_only_meets_speed_target(self):
         res = r.recommend(CPU_64GB)
+        self.assertGreaterEqual(res["best"]["tokens_per_s"], r.TARGET_TOKS)
+        self.assertEqual(res["best"]["fit"], r.FIT_CPU)
+
+    def test_64gb_cpu_only_lower_target_prefers_moe(self):
+        res = r.recommend(CPU_64GB, min_tps=8)
         self.assertTrue(res["best"]["moe"])
         self.assertEqual(res["best"]["fit"], r.FIT_CPU)
         self.assertEqual(res["best"]["tag"], "qwen3.6:35b-a3b")

@@ -69,6 +69,7 @@ python3 local_ai_setup.py --no-browser --port 8080
 | `--use` | Filter: `chat` (default), `coding`, `reasoning`, `vision`, `small`, `embeddings`, `all`. |
 | `--install MODEL` | Install Ollama if needed, pull `MODEL` and create the tuned `-local` copy. |
 | `--yes` | Answer yes to confirmations (installing Ollama). |
+| `--speed N` | Speed target in tokens/s for the pick (default 15, 0 = best quality that fits). |
 | `--max-ctx N` | Upper bound for `num_ctx`. |
 | `--hardware FILE` | Use a JSON report saved with `--detect` instead of this machine: plan for another PC, or test. |
 | `--no-browser`, `--port` | Web interface options. |
@@ -110,7 +111,7 @@ Integrated GPUs (Intel UHD/Iris, small AMD APU carve-outs) are listed but not co
 - **Usable memory**: VRAM minus a small reserve for the desktop; system RAM minus 20% (at least 2 GB) for the OS. On Apple Silicon the GPU can use about 70% of unified memory (75% from 36 GB up), which is the limit macOS sets by default. Several GPUs of the same vendor are added together.
 - **Fit**: "runs fully on GPU" if it fits in usable VRAM, "GPU+CPU split" if VRAM plus RAM is enough, "CPU only" with no usable GPU, otherwise "too big".
 - **Speed**: generating a token means reading the active weights once, so tokens/s is roughly memory bandwidth divided by the bytes read per token. GPU bandwidth comes from a table of common cards (vendor default otherwise), CPU RAM is taken as about 50 GB/s. Mixture-of-Experts (MoE) models only read their active experts (3B of 35B for `qwen3.6:35b-a3b`), which is why they stay usable on CPU or split across GPU and RAM while a dense 27B model crawls. These are estimates to compare models, not benchmarks.
-- **Ranking**: models that fit, then those with enough disk space, then those at a comfortable speed (8 tokens/s or more), then by quality. Without a filter, the headline pick is a general chat model.
+- **Ranking**: models that fit, then those with enough disk space, then those that reach the speed target (15 tokens/s by default, `--speed N` to change it, 0 for quality only), then by quality. On CPUs without AVX2, hybrid architectures (Qwen 3.5) count as twice as slow, as measured. Without a filter, the headline pick is a general chat model.
 - **num_ctx**: the largest standard size (4K, 8K, 16K, 32K...) that still fits in the memory left over, capped at 32K on GPU, 16K when split and 8K on CPU, and never above the model's maximum.
 - **num_gpu**: when a model is split, the number of layers that fit in VRAM after the KV cache and compute buffers. When it fits fully, it is left to Ollama.
 
@@ -147,6 +148,9 @@ Last updated **2026-12-08**. Sizes are the default (Q4) downloads listed on [oll
 | Gemma 4 31B | `gemma4:31b` | 19 GB | 256K | dense | chat, coding, reasoning, vision |
 | gpt-oss 20B | `gpt-oss:latest` | 14 GB | 128K | MoE, 3.6B active | chat, coding, reasoning |
 | gpt-oss 120B | `gpt-oss:120b` | 65 GB | 128K | MoE, 5.1B active | chat, coding, reasoning |
+| Qwen 3 8B | `qwen3:8b` | 5.2 GB | 40K | dense | chat, coding, reasoning |
+| Qwen 3 1.7B | `qwen3:1.7b` | 1.4 GB | 40K | dense | chat, reasoning, small |
+| Qwen 3 0.6B | `qwen3:0.6b` | 0.5 GB | 40K | dense | chat, small |
 | Qwen3 4B | `qwen3:4b` | 2.5 GB | 256K | dense | chat, reasoning, small |
 | Qwen3 30B-A3B | `qwen3:30b-a3b` | 19 GB | 256K | MoE, 3.3B active | chat, reasoning |
 | Qwen3-Coder 30B-A3B | `qwen3-coder:latest` | 19 GB | 256K | MoE, 3.3B active | coding |
@@ -157,6 +161,7 @@ Last updated **2026-12-08**. Sizes are the default (Q4) downloads listed on [oll
 | Llama 3.2 3B | `llama3.2:latest` | 2 GB | 128K | dense | chat, small |
 | Llama 3.2 1B | `llama3.2:1b` | 1.3 GB | 128K | dense | chat, small |
 | Gemma 3 1B | `gemma3:1b` | 0.8 GB | 32K | dense | chat, small |
+| Gemma 3 270M | `gemma3:270m` | 0.3 GB | 32K | dense | chat, small |
 | Qwen3 Embedding 0.6B | `qwen3-embedding:0.6b` | 0.6 GB | 32K | dense | embeddings |
 | nomic-embed-text | `nomic-embed-text:latest` | 0.3 GB | 2K | dense | embeddings |
 
