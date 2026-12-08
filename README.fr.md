@@ -11,7 +11,7 @@ Découvrez quel LLM local votre ordinateur peut vraiment faire tourner, puis ins
 
 ![Interface web de local-ai-setup : matériel détecté, état d'Ollama et modèles classés](docs/screenshot.png)
 
-*[English version](README.md)*
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
 ## Démarrage rapide
 
@@ -49,7 +49,7 @@ Le navigateur s'ouvre sur `http://127.0.0.1:7861` (ou le port libre suivant si 7
 4. **Tester le modèle** : un chat minimal en streaming, pour vérifier que ça marche avant de le brancher ailleurs.
 5. **Et ensuite** : commandes prêtes à copier pour le terminal, Open WebUI, VS Code (Continue) et l'API compatible OpenAI.
 
-L'interface existe en anglais et en français (choisie selon la langue du navigateur, modifiable en haut), marche sur mobile et suit le thème clair ou sombre du système.
+L'interface existe en anglais, français, allemand, espagnol, italien, portugais et russe (choisie selon la langue du navigateur, modifiable avec le menu des langues en haut), marche sur mobile et suit le thème clair ou sombre du système.
 
 ## Ligne de commande
 
@@ -205,7 +205,7 @@ Les tests couvrent l'analyse des sorties de `nvidia-smi`, `rocm-smi`, `system_pr
 
 Le catalogue évolue toutes les quelques semaines : les pull requests qui le tiennent à jour sont la contribution la plus utile.
 
-1. Modifiez `local_ai_setup/catalog.json` : tag, taille de téléchargement depuis la page des tags sur ollama.com, `usage_gb` si la page indique une fourchette de mémoire, paramètres (`params_b`, `active_b`, `moe`), nombre de couches, contexte maximal, usages et une note d'une ligne en anglais et en français.
+1. Modifiez `local_ai_setup/catalog.json` : tag, taille de téléchargement depuis la page des tags sur ollama.com, `usage_gb` si la page indique une fourchette de mémoire, paramètres (`params_b`, `active_b`, `moe`), nombre de couches, contexte maximal, usages et une note d'une ligne dans les 7 langues (en, fr, de, es, it, pt, ru ; l'anglais est obligatoire).
 2. Mettez à jour `last_updated`.
 3. Lancez `python3 -m unittest` (les tests valident le catalogue).
 

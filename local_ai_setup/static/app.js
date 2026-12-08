@@ -498,7 +498,7 @@
   function loadState(refresh) {
     return api("/api/state" + (refresh ? "?refresh=1" : "")).then(function (s) {
       state = s;
-      $("#hosting-link").href = s.hosting_url.replace("/en/", "/" + (window.I18N.lang === "fr" ? "fr" : "en") + "/");
+      $("#hosting-link").href = s.hosting_url.replace("/en/", "/" + window.I18N.lang + "/");
       $("#project-link").href = s.project_url;
       renderHardware(); renderOllama(); fillChatModels();
       return loadRecs();
@@ -510,7 +510,7 @@
   function rerender() {
     window.I18N.apply(document);
     if (!state) return;
-    $("#hosting-link").href = state.hosting_url.replace("/en/", "/" + (window.I18N.lang === "fr" ? "fr" : "en") + "/");
+    $("#hosting-link").href = state.hosting_url.replace("/en/", "/" + window.I18N.lang + "/");
     renderHardware(); renderOllama(); renderRecs(); fillChatModels(); renderNext();
   }
 

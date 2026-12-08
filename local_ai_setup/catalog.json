@@ -22,7 +22,12 @@
    "quality": 84,
    "note": {
     "en": "Newest Qwen dense model. Strong at code, research and agent work.",
-    "fr": "Dernier modèle dense Qwen. Très bon en code, recherche et agents."
+    "fr": "Dernier modèle dense Qwen. Très bon en code, recherche et agents.",
+    "de": "Neuestes dichtes Qwen-Modell. Stark bei Code, Recherche und Agenten-Aufgaben.",
+    "es": "El modelo denso más reciente de Qwen. Muy bueno en código, investigación y tareas de agente.",
+    "it": "Il modello denso Qwen più recente. Ottimo per codice, ricerca e agenti.",
+    "pt": "O modelo denso mais recente da Qwen. Forte em código, pesquisa e tarefas de agente.",
+    "ru": "Новейшая плотная модель Qwen. Сильна в коде, поиске информации и агентных задачах."
    }
   },
   {
@@ -44,7 +49,12 @@
    "quality": 80,
    "note": {
     "en": "Dense 27B, good all-rounder with agentic coding upgrades.",
-    "fr": "Dense 27B, polyvalent, progrès en code agentique."
+    "fr": "Dense 27B, polyvalent, progrès en code agentique.",
+    "de": "Dichtes 27B-Modell, guter Allrounder mit Verbesserungen beim agentischen Programmieren.",
+    "es": "Denso de 27B, buen modelo todoterreno con mejoras en programación con agentes.",
+    "it": "Denso da 27B, buon tuttofare con miglioramenti nella programmazione agentica.",
+    "pt": "Denso de 27B, bom para tudo, com melhorias em programação com agentes.",
+    "ru": "Плотная модель на 27B, хороший универсал с улучшениями в агентном программировании."
    }
   },
   {
@@ -63,7 +73,12 @@
    "quality": 81,
    "note": {
     "en": "Coding-tuned variant of Qwen 3.6 27B.",
-    "fr": "Variante de Qwen 3.6 27B réglée pour le code."
+    "fr": "Variante de Qwen 3.6 27B réglée pour le code.",
+    "de": "Auf Code abgestimmte Variante von Qwen 3.6 27B.",
+    "es": "Variante de Qwen 3.6 27B ajustada para código.",
+    "it": "Variante di Qwen 3.6 27B ottimizzata per il codice.",
+    "pt": "Variante do Qwen 3.6 27B ajustada para código.",
+    "ru": "Вариант Qwen 3.6 27B, настроенный на код."
    }
   },
   {
@@ -86,7 +101,12 @@
    "quality": 77,
    "note": {
     "en": "Mixture-of-Experts: only 3B active per token, so it stays quick on CPU or with partial GPU offload.",
-    "fr": "Mixture-of-Experts : 3B actifs par token, reste rapide sur CPU ou en déchargement partiel."
+    "fr": "Mixture-of-Experts : 3B actifs par token, reste rapide sur CPU ou en déchargement partiel.",
+    "de": "Mixture-of-Experts: nur 3B aktiv pro Token, daher auch auf der CPU oder bei teilweiser GPU-Auslagerung schnell.",
+    "es": "Mixture-of-Experts: solo 3B activos por token, así que sigue siendo rápido en CPU o con descarga parcial a la GPU.",
+    "it": "Mixture-of-Experts: solo 3B attivi per token, quindi resta veloce su CPU o con offload parziale sulla GPU.",
+    "pt": "Mixture-of-Experts: só 3B ativos por token, por isso continua rápido na CPU ou com descarga parcial para a GPU.",
+    "ru": "Mixture-of-Experts: на каждый токен активны только 3B, поэтому модель быстра на CPU и при частичной выгрузке на GPU."
    }
   },
   {
@@ -106,7 +126,12 @@
    "quality": 78,
    "note": {
     "en": "Coding variant of the 35B MoE. Fast for its size.",
-    "fr": "Variante code du MoE 35B. Rapide pour sa taille."
+    "fr": "Variante code du MoE 35B. Rapide pour sa taille.",
+    "de": "Code-Variante des 35B-MoE. Schnell für seine Größe.",
+    "es": "Variante para código del MoE de 35B. Rápido para su tamaño.",
+    "it": "Variante per il codice del MoE da 35B. Veloce per le sue dimensioni.",
+    "pt": "Variante para código do MoE de 35B. Rápido para o tamanho.",
+    "ru": "Вариант MoE на 35B для кода. Быстрый для своего размера."
    }
   },
   {
@@ -127,7 +152,12 @@
    "quality": 20,
    "note": {
     "en": "Tiny and fast. Fine for simple tasks and old laptops.",
-    "fr": "Minuscule et rapide. Pour les tâches simples et les vieux portables."
+    "fr": "Minuscule et rapide. Pour les tâches simples et les vieux portables.",
+    "de": "Winzig und schnell. Reicht für einfache Aufgaben und alte Laptops.",
+    "es": "Diminuto y rápido. Sirve para tareas sencillas y portátiles antiguos.",
+    "it": "Minuscolo e veloce. Va bene per compiti semplici e portatili datati.",
+    "pt": "Minúsculo e rápido. Serve para tarefas simples e portáteis antigos.",
+    "ru": "Крошечная и быстрая. Подходит для простых задач и старых ноутбуков."
    },
    "slow_without_avx2": true
   },
@@ -149,7 +179,12 @@
    "quality": 31,
    "note": {
     "en": "Small multimodal model, answers quickly on any machine.",
-    "fr": "Petit modèle multimodal, répond vite sur toute machine."
+    "fr": "Petit modèle multimodal, répond vite sur toute machine.",
+    "de": "Kleines multimodales Modell, antwortet auf jedem Rechner schnell.",
+    "es": "Modelo multimodal pequeño, responde rápido en cualquier equipo.",
+    "it": "Piccolo modello multimodale, risponde in fretta su qualsiasi macchina.",
+    "pt": "Modelo multimodal pequeno, responde depressa em qualquer máquina.",
+    "ru": "Небольшая мультимодальная модель, быстро отвечает на любом компьютере."
    },
    "slow_without_avx2": true
   },
@@ -172,7 +207,12 @@
    "quality": 43,
    "note": {
     "en": "Best quality under 4 GB. A good default for 8 GB machines.",
-    "fr": "Meilleure qualité sous 4 Go. Bon choix pour 8 Go de RAM."
+    "fr": "Meilleure qualité sous 4 Go. Bon choix pour 8 Go de RAM.",
+    "de": "Beste Qualität unter 4 GB. Eine gute Wahl für Rechner mit 8 GB.",
+    "es": "La mejor calidad por debajo de 4 GB. Buena opción por defecto para equipos de 8 GB.",
+    "it": "La migliore qualità sotto i 4 GB. Una buona scelta predefinita per macchine da 8 GB.",
+    "pt": "A melhor qualidade abaixo de 4 GB. Boa escolha padrão para máquinas de 8 GB.",
+    "ru": "Лучшее качество до 4 GB. Хороший выбор по умолчанию для машин с 8 GB."
    },
    "slow_without_avx2": true
   },
@@ -195,7 +235,12 @@
    "quality": 58,
    "note": {
     "en": "Solid everyday model for 8-12 GB GPUs and 16 GB Macs.",
-    "fr": "Modèle du quotidien pour GPU 8-12 Go et Mac 16 Go."
+    "fr": "Modèle du quotidien pour GPU 8-12 Go et Mac 16 Go.",
+    "de": "Solides Alltagsmodell für GPUs mit 8-12 GB und Macs mit 16 GB.",
+    "es": "Modelo sólido para el día a día en GPU de 8-12 GB y Mac de 16 GB.",
+    "it": "Modello solido per l'uso quotidiano su GPU da 8-12 GB e Mac da 16 GB.",
+    "pt": "Modelo sólido para o dia a dia em GPUs de 8-12 GB e Macs de 16 GB.",
+    "ru": "Надёжная модель на каждый день для GPU на 8-12 GB и Mac с 16 GB."
    },
    "slow_without_avx2": true
   },
@@ -218,7 +263,12 @@
    "quality": 75,
    "note": {
     "en": "Dense 27B. Needs a 24 GB GPU or a 32 GB Mac to be fast.",
-    "fr": "Dense 27B. Un GPU 24 Go ou un Mac 32 Go pour aller vite."
+    "fr": "Dense 27B. Un GPU 24 Go ou un Mac 32 Go pour aller vite.",
+    "de": "Dichtes 27B-Modell. Braucht eine 24-GB-GPU oder einen Mac mit 32 GB, um schnell zu sein.",
+    "es": "Denso de 27B. Necesita una GPU de 24 GB o un Mac de 32 GB para ir rápido.",
+    "it": "Denso da 27B. Serve una GPU da 24 GB o un Mac da 32 GB per essere veloce.",
+    "pt": "Denso de 27B. Precisa de uma GPU de 24 GB ou de um Mac de 32 GB para ser rápido.",
+    "ru": "Плотная модель на 27B. Для хорошей скорости нужна GPU на 24 GB или Mac с 32 GB."
    },
    "slow_without_avx2": true
   },
@@ -241,7 +291,12 @@
    "quality": 72,
    "note": {
     "en": "MoE with 3B active parameters. Good on 32 GB RAM machines without a big GPU.",
-    "fr": "MoE à 3B actifs. Bien sur 32 Go de RAM sans gros GPU."
+    "fr": "MoE à 3B actifs. Bien sur 32 Go de RAM sans gros GPU.",
+    "de": "MoE mit 3B aktiven Parametern. Gut auf Rechnern mit 32 GB RAM ohne große GPU.",
+    "es": "MoE con 3B de parámetros activos. Va bien en equipos con 32 GB de RAM sin una GPU grande.",
+    "it": "MoE con 3B di parametri attivi. Va bene su macchine con 32 GB di RAM senza una GPU potente.",
+    "pt": "MoE com 3B de parâmetros ativos. Funciona bem em máquinas com 32 GB de RAM sem uma GPU grande.",
+    "ru": "MoE с 3B активных параметров. Хорошо работает на машинах с 32 GB RAM без мощной GPU."
    },
    "slow_without_avx2": true
   },
@@ -265,7 +320,12 @@
    "quality": 87,
    "note": {
     "en": "Large MoE for 96-128 GB workstations and Macs.",
-    "fr": "Grand MoE pour stations et Mac de 96 à 128 Go."
+    "fr": "Grand MoE pour stations et Mac de 96 à 128 Go.",
+    "de": "Großes MoE für Workstations und Macs mit 96-128 GB.",
+    "es": "MoE grande para estaciones de trabajo y Mac de 96-128 GB.",
+    "it": "MoE grande per workstation e Mac da 96-128 GB.",
+    "pt": "MoE grande para workstations e Macs de 96-128 GB.",
+    "ru": "Большая MoE для рабочих станций и Mac с 96-128 GB."
    }
   },
   {
@@ -286,7 +346,12 @@
    "quality": 36,
    "note": {
     "en": "Edge model (2B effective), reads images and audio.",
-    "fr": "Modèle embarqué (2B effectifs), lit images et audio."
+    "fr": "Modèle embarqué (2B effectifs), lit images et audio.",
+    "de": "Edge-Modell (effektiv 2B), versteht Bilder und Audio.",
+    "es": "Modelo edge (2B efectivos), entiende imágenes y audio.",
+    "it": "Modello edge (2B effettivi), legge immagini e audio.",
+    "pt": "Modelo edge (2B efetivos), lê imagens e áudio.",
+    "ru": "Edge-модель (эффективно 2B), понимает изображения и аудио."
    }
   },
   {
@@ -306,7 +371,12 @@
    "quality": 50,
    "note": {
     "en": "Edge model (4B effective) with vision and audio input.",
-    "fr": "Modèle embarqué (4B effectifs), entrée image et audio."
+    "fr": "Modèle embarqué (4B effectifs), entrée image et audio.",
+    "de": "Edge-Modell (effektiv 4B) mit Bild- und Audioeingabe.",
+    "es": "Modelo edge (4B efectivos) con entrada de imagen y audio.",
+    "it": "Modello edge (4B effettivi) con input di immagini e audio.",
+    "pt": "Modelo edge (4B efetivos) com entrada de imagem e áudio.",
+    "ru": "Edge-модель (эффективно 4B) с вводом изображений и аудио."
    }
   },
   {
@@ -327,7 +397,12 @@
    "quality": 62,
    "note": {
     "en": "Fits a 12 GB GPU with room for context. Good writing quality.",
-    "fr": "Tient dans un GPU 12 Go avec du contexte. Bonne rédaction."
+    "fr": "Tient dans un GPU 12 Go avec du contexte. Bonne rédaction.",
+    "de": "Passt auf eine 12-GB-GPU und lässt Platz für Kontext. Gute Textqualität.",
+    "es": "Cabe en una GPU de 12 GB con margen para el contexto. Buena calidad de redacción.",
+    "it": "Sta in una GPU da 12 GB con spazio per il contesto. Buona qualità di scrittura.",
+    "pt": "Cabe numa GPU de 12 GB com espaço para o contexto. Boa qualidade de escrita.",
+    "ru": "Помещается в GPU на 12 GB с запасом под контекст. Хорошо пишет тексты."
    }
   },
   {
@@ -350,7 +425,12 @@
    "quality": 74,
    "note": {
     "en": "MoE with 3.8B active. Runs well split between a mid-range GPU and RAM.",
-    "fr": "MoE à 3,8B actifs. Tourne bien partagé entre un GPU moyen et la RAM."
+    "fr": "MoE à 3,8B actifs. Tourne bien partagé entre un GPU moyen et la RAM.",
+    "de": "MoE mit 3,8B aktiv. Läuft gut aufgeteilt zwischen einer Mittelklasse-GPU und RAM.",
+    "es": "MoE con 3,8B activos. Funciona bien repartido entre una GPU de gama media y la RAM.",
+    "it": "MoE con 3,8B attivi. Gira bene diviso tra una GPU di fascia media e la RAM.",
+    "pt": "MoE com 3,8B ativos. Funciona bem dividido entre uma GPU intermédia e a RAM.",
+    "ru": "MoE с 3,8B активных. Хорошо работает с разделением между GPU среднего уровня и RAM."
    }
   },
   {
@@ -372,7 +452,12 @@
    "quality": 79,
    "note": {
     "en": "Dense 31B. Best Gemma for a 24 GB GPU.",
-    "fr": "Dense 31B. Le meilleur Gemma pour un GPU 24 Go."
+    "fr": "Dense 31B. Le meilleur Gemma pour un GPU 24 Go.",
+    "de": "Dichtes 31B-Modell. Das beste Gemma für eine 24-GB-GPU.",
+    "es": "Denso de 31B. El mejor Gemma para una GPU de 24 GB.",
+    "it": "Denso da 31B. Il miglior Gemma per una GPU da 24 GB.",
+    "pt": "Denso de 31B. O melhor Gemma para uma GPU de 24 GB.",
+    "ru": "Плотная модель на 31B. Лучшая Gemma для GPU на 24 GB."
    }
   },
   {
@@ -394,7 +479,12 @@
    "quality": 68,
    "note": {
     "en": "OpenAI open-weight MoE (3.6B active). Strong reasoning, fast even when partly on CPU.",
-    "fr": "MoE open-weight d'OpenAI (3,6B actifs). Bon raisonnement, rapide même en partie sur CPU."
+    "fr": "MoE open-weight d'OpenAI (3,6B actifs). Bon raisonnement, rapide même en partie sur CPU.",
+    "de": "Open-Weight-MoE von OpenAI (3,6B aktiv). Starkes Schlussfolgern, schnell auch teilweise auf der CPU.",
+    "es": "MoE de pesos abiertos de OpenAI (3,6B activos). Buen razonamiento, rápido incluso con parte en la CPU.",
+    "it": "MoE a pesi aperti di OpenAI (3,6B attivi). Ragionamento solido, veloce anche in parte su CPU.",
+    "pt": "MoE de pesos abertos da OpenAI (3,6B ativos). Bom raciocínio, rápido mesmo com parte na CPU.",
+    "ru": "MoE от OpenAI с открытыми весами (3,6B активных). Сильные рассуждения, быстрая даже частично на CPU."
    }
   },
   {
@@ -416,7 +506,12 @@
    "quality": 85,
    "note": {
     "en": "Large MoE (5.1B active) for 80 GB+ of memory.",
-    "fr": "Grand MoE (5,1B actifs) pour 80 Go de mémoire et plus."
+    "fr": "Grand MoE (5,1B actifs) pour 80 Go de mémoire et plus.",
+    "de": "Großes MoE (5,1B aktiv) für 80 GB Speicher oder mehr.",
+    "es": "MoE grande (5,1B activos) para 80 GB de memoria o más.",
+    "it": "MoE grande (5,1B attivi) per 80 GB di memoria o più.",
+    "pt": "MoE grande (5,1B ativos) para 80 GB de memória ou mais.",
+    "ru": "Большая MoE (5,1B активных) для 80 GB памяти и больше."
    }
   },
   {
@@ -437,7 +532,12 @@
    "quality": 40,
    "note": {
     "en": "Compact text model with a thinking mode.",
-    "fr": "Modèle texte compact avec mode réflexion."
+    "fr": "Modèle texte compact avec mode réflexion.",
+    "de": "Kompaktes Textmodell mit Denkmodus.",
+    "es": "Modelo de texto compacto con modo de razonamiento.",
+    "it": "Modello di testo compatto con modalità di ragionamento.",
+    "pt": "Modelo de texto compacto com modo de raciocínio.",
+    "ru": "Компактная текстовая модель с режимом рассуждений."
    }
   },
   {
@@ -458,7 +558,12 @@
    "quality": 27,
    "note": {
     "en": "Small and fast, still good at following instructions.",
-    "fr": "Petit et rapide, suit encore bien les consignes."
+    "fr": "Petit et rapide, suit encore bien les consignes.",
+    "de": "Klein und schnell, folgt Anweisungen trotzdem gut.",
+    "es": "Pequeño y rápido, y aun así sigue bien las instrucciones.",
+    "it": "Piccolo e veloce, ma segue bene le istruzioni.",
+    "pt": "Pequeno e rápido, e ainda assim segue bem as instruções.",
+    "ru": "Маленькая и быстрая, но хорошо следует инструкциям."
    }
   },
   {
@@ -478,7 +583,12 @@
    "quality": 16,
    "note": {
     "en": "Very fast on any CPU. Short answers, simple tasks.",
-    "fr": "Très rapide sur n'importe quel CPU. Réponses courtes, tâches simples."
+    "fr": "Très rapide sur n'importe quel CPU. Réponses courtes, tâches simples.",
+    "de": "Sehr schnell auf jeder CPU. Kurze Antworten, einfache Aufgaben.",
+    "es": "Muy rápido en cualquier CPU. Respuestas cortas, tareas sencillas.",
+    "it": "Molto veloce su qualsiasi CPU. Risposte brevi, compiti semplici.",
+    "pt": "Muito rápido em qualquer CPU. Respostas curtas, tarefas simples.",
+    "ru": "Очень быстрая на любом CPU. Короткие ответы, простые задачи."
    }
   },
   {
@@ -499,7 +609,12 @@
    "quality": 50,
    "note": {
     "en": "Solid all-rounder with optional thinking mode.",
-    "fr": "Polyvalent et solide, mode réflexion optionnel."
+    "fr": "Polyvalent et solide, mode réflexion optionnel.",
+    "de": "Solider Allrounder mit optionalem Denkmodus.",
+    "es": "Buen modelo todoterreno con modo de razonamiento opcional.",
+    "it": "Buon tuttofare con modalità di ragionamento opzionale.",
+    "pt": "Bom para tudo, com modo de raciocínio opcional.",
+    "ru": "Надёжный универсал с необязательным режимом рассуждений."
    }
   },
   {
@@ -520,7 +635,12 @@
    "quality": 66,
    "note": {
     "en": "Earlier Qwen MoE, still quick on CPU.",
-    "fr": "MoE Qwen précédent, toujours rapide sur CPU."
+    "fr": "MoE Qwen précédent, toujours rapide sur CPU.",
+    "de": "Älteres Qwen-MoE, auf der CPU immer noch flott.",
+    "es": "MoE de Qwen anterior, todavía rápido en CPU.",
+    "it": "MoE Qwen precedente, ancora veloce su CPU.",
+    "pt": "MoE Qwen anterior, ainda rápido na CPU.",
+    "ru": "Более ранняя MoE от Qwen, всё ещё быстрая на CPU."
    }
   },
   {
@@ -540,7 +660,12 @@
    "quality": 70,
    "note": {
     "en": "Coding MoE built for long context and agent tools.",
-    "fr": "MoE de code pensé pour le long contexte et les outils agents."
+    "fr": "MoE de code pensé pour le long contexte et les outils agents.",
+    "de": "Code-MoE für langen Kontext und Agenten-Tools.",
+    "es": "MoE para código pensado para contexto largo y herramientas de agentes.",
+    "it": "MoE per il codice pensato per contesti lunghi e strumenti per agenti.",
+    "pt": "MoE para código feito para contexto longo e ferramentas de agentes.",
+    "ru": "MoE для кода, рассчитанная на длинный контекст и инструменты агентов."
    }
   },
   {
@@ -559,7 +684,12 @@
    "quality": 40,
    "note": {
     "en": "Distilled reasoning model. Thinks step by step before answering.",
-    "fr": "Modèle de raisonnement distillé. Réfléchit avant de répondre."
+    "fr": "Modèle de raisonnement distillé. Réfléchit avant de répondre.",
+    "de": "Destilliertes Reasoning-Modell. Denkt Schritt für Schritt, bevor es antwortet.",
+    "es": "Modelo de razonamiento destilado. Piensa paso a paso antes de responder.",
+    "it": "Modello di ragionamento distillato. Pensa passo dopo passo prima di rispondere.",
+    "pt": "Modelo de raciocínio destilado. Pensa passo a passo antes de responder.",
+    "ru": "Дистиллированная модель рассуждений. Думает по шагам перед ответом."
    }
   },
   {
@@ -578,7 +708,12 @@
    "quality": 52,
    "note": {
     "en": "Larger distilled reasoning model for 12-16 GB GPUs.",
-    "fr": "Raisonnement distillé plus grand, pour GPU 12-16 Go."
+    "fr": "Raisonnement distillé plus grand, pour GPU 12-16 Go.",
+    "de": "Größeres destilliertes Reasoning-Modell für GPUs mit 12-16 GB.",
+    "es": "Modelo de razonamiento destilado más grande para GPU de 12-16 GB.",
+    "it": "Modello di ragionamento distillato più grande per GPU da 12-16 GB.",
+    "pt": "Modelo de raciocínio destilado maior para GPUs de 12-16 GB.",
+    "ru": "Более крупная дистиллированная модель рассуждений для GPU на 12-16 GB."
    }
   },
   {
@@ -599,7 +734,12 @@
    "quality": 32,
    "note": {
     "en": "Microsoft small model, good at math and instructions.",
-    "fr": "Petit modèle Microsoft, bon en maths et consignes."
+    "fr": "Petit modèle Microsoft, bon en maths et consignes.",
+    "de": "Kleines Modell von Microsoft, gut in Mathe und beim Befolgen von Anweisungen.",
+    "es": "Modelo pequeño de Microsoft, bueno en matemáticas y siguiendo instrucciones.",
+    "it": "Piccolo modello di Microsoft, bravo in matematica e nel seguire le istruzioni.",
+    "pt": "Modelo pequeno da Microsoft, bom em matemática e a seguir instruções.",
+    "ru": "Небольшая модель Microsoft, хороша в математике и в следовании инструкциям."
    }
   },
   {
@@ -619,7 +759,12 @@
    "quality": 29,
    "note": {
     "en": "Hybrid model built for laptops: very low memory for long contexts.",
-    "fr": "Modèle hybride pour portables : très peu de mémoire en long contexte."
+    "fr": "Modèle hybride pour portables : très peu de mémoire en long contexte.",
+    "de": "Hybridmodell für Laptops: sehr wenig Speicher auch bei langem Kontext.",
+    "es": "Modelo híbrido pensado para portátiles: muy poca memoria incluso con contexto largo.",
+    "it": "Modello ibrido pensato per i portatili: pochissima memoria anche con contesti lunghi.",
+    "pt": "Modelo híbrido feito para portáteis: muito pouca memória mesmo com contexto longo.",
+    "ru": "Гибридная модель для ноутбуков: очень мало памяти даже при длинном контексте."
    }
   },
   {
@@ -639,7 +784,12 @@
    "quality": 26,
    "note": {
     "en": "Meta small model, widely supported by tools.",
-    "fr": "Petit modèle Meta, pris en charge partout."
+    "fr": "Petit modèle Meta, pris en charge partout.",
+    "de": "Kleines Modell von Meta, von vielen Tools unterstützt.",
+    "es": "Modelo pequeño de Meta, compatible con muchas herramientas.",
+    "it": "Piccolo modello di Meta, supportato da molti strumenti.",
+    "pt": "Modelo pequeno da Meta, suportado por muitas ferramentas.",
+    "ru": "Небольшая модель Meta, её поддерживают многие инструменты."
    }
   },
   {
@@ -659,7 +809,12 @@
    "quality": 17,
    "note": {
     "en": "Very small, for quick tests and weak hardware.",
-    "fr": "Très petit, pour tester vite ou du matériel faible."
+    "fr": "Très petit, pour tester vite ou du matériel faible.",
+    "de": "Sehr klein, für schnelle Tests und schwache Hardware.",
+    "es": "Muy pequeño, para pruebas rápidas y hardware modesto.",
+    "it": "Molto piccolo, per test rapidi e hardware poco potente.",
+    "pt": "Muito pequeno, para testes rápidos e hardware fraco.",
+    "ru": "Очень маленькая, для быстрых тестов и слабого железа."
    }
   },
   {
@@ -679,7 +834,12 @@
    "quality": 15,
    "note": {
     "en": "Under 1 GB. Runs on almost anything.",
-    "fr": "Moins de 1 Go. Tourne presque partout."
+    "fr": "Moins de 1 Go. Tourne presque partout.",
+    "de": "Unter 1 GB. Läuft auf fast allem.",
+    "es": "Menos de 1 GB. Funciona en casi cualquier cosa.",
+    "it": "Meno di 1 GB. Gira quasi ovunque.",
+    "pt": "Menos de 1 GB. Funciona em quase tudo.",
+    "ru": "Меньше 1 GB. Запускается почти на чём угодно."
    }
   },
   {
@@ -699,7 +859,12 @@
    "quality": 8,
    "note": {
     "en": "Tiny. Fastest option for classification or extraction, weak at open chat.",
-    "fr": "Minuscule. Le plus rapide pour classer ou extraire, faible en discussion libre."
+    "fr": "Minuscule. Le plus rapide pour classer ou extraire, faible en discussion libre.",
+    "de": "Winzig. Die schnellste Wahl für Klassifizierung oder Extraktion, schwach im freien Chat.",
+    "es": "Diminuto. La opción más rápida para clasificar o extraer datos, flojo en conversación abierta.",
+    "it": "Minuscolo. L'opzione più veloce per classificazione o estrazione, debole nella chat libera.",
+    "pt": "Minúsculo. A opção mais rápida para classificação ou extração, fraco em conversa livre.",
+    "ru": "Крошечная. Самый быстрый вариант для классификации и извлечения данных, слаба в свободном диалоге."
    }
   },
   {
@@ -718,7 +883,12 @@
    "quality": 60,
    "note": {
     "en": "Multilingual embeddings for search and RAG.",
-    "fr": "Embeddings multilingues pour la recherche et le RAG."
+    "fr": "Embeddings multilingues pour la recherche et le RAG.",
+    "de": "Mehrsprachige Embeddings für Suche und RAG.",
+    "es": "Embeddings multilingües para búsqueda y RAG.",
+    "it": "Embedding multilingue per ricerca e RAG.",
+    "pt": "Embeddings multilíngues para pesquisa e RAG.",
+    "ru": "Многоязычные эмбеддинги для поиска и RAG."
    }
   },
   {
@@ -737,7 +907,12 @@
    "quality": 45,
    "note": {
     "en": "Small, fast English embeddings. Default in many RAG tools.",
-    "fr": "Embeddings anglais petits et rapides. Par défaut dans beaucoup d'outils RAG."
+    "fr": "Embeddings anglais petits et rapides. Par défaut dans beaucoup d'outils RAG.",
+    "de": "Kleine, schnelle englische Embeddings. Standard in vielen RAG-Tools.",
+    "es": "Embeddings en inglés pequeños y rápidos. Opción por defecto en muchas herramientas RAG.",
+    "it": "Embedding in inglese piccoli e veloci. Predefiniti in molti strumenti RAG.",
+    "pt": "Embeddings em inglês pequenos e rápidos. Padrão em muitas ferramentas RAG.",
+    "ru": "Небольшие быстрые эмбеддинги для английского. Используются по умолчанию во многих RAG-инструментах."
    }
   }
  ]

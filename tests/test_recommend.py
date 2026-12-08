@@ -1,10 +1,14 @@
 import json
 import os
+import re
 import unittest
 
 from local_ai_setup import catalog, recommend as r
 
 from .machines import CPU_64GB, LAPTOP_8GB, M3PRO_18GB, RTX3060_16GB, RTX4090_32GB, machine
+
+
+LANGS = {"en", "fr", "de", "es", "it", "pt", "ru"}
 
 
 def by_tag(result):
@@ -17,8 +21,25 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(data["last_updated"], "2026-12-08")
         self.assertGreaterEqual(len(data["models"]), 25)
         for m in data["models"]:
-            self.assertIn("en", m["note"])
-            self.assertIn("fr", m["note"])
+            self.assertEqual(set(m["note"]), LANGS, m["tag"])
+            for lang, text in m["note"].items():
+                self.assertTrue(text.strip(), "%s: empty %s note" % (m["tag"], lang))
+
+    def test_ui_strings_match_english(self):
+        path = os.path.join(os.path.dirname(catalog.CATALOG_PATH), "static", "i18n.js")
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+        tables = {}
+        for lang in LANGS:
+            start = src.index("\n    %s: {\n" % lang)
+            body = src[start:src.index("\n    }", start)]
+            tables[lang] = dict(re.findall(r'^ {6}"([^"]+)": "((?:[^"\\]|\\.)*)",?$', body, re.M))
+        self.assertGreater(len(tables["en"]), 100)
+        for lang, table in tables.items():
+            self.assertEqual(set(table), set(tables["en"]), lang)
+            for key, text in table.items():
+                self.assertEqual(sorted(re.findall(r"\{\w+\}", text)),
+                                 sorted(re.findall(r"\{\w+\}", tables["en"][key])), "%s %s" % (lang, key))
 
     def test_moe_flags(self):
         moe = {m["tag"] for m in catalog.models() if m["moe"]}

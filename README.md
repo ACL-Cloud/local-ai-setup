@@ -9,7 +9,7 @@ Find out which local LLM your computer can actually run, then install it in one 
 - Web interface on `127.0.0.1` and a command line mode.
 - No telemetry, no account. It talks to your local Ollama and to ollama.com for downloads, nothing else.
 
-*[Version française](README.fr.md)*
+[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
 ![local-ai-setup web interface: hardware summary, Ollama status and ranked models](docs/screenshot.png)
 
@@ -49,7 +49,7 @@ Your browser opens on `http://127.0.0.1:7861` (the next free port if 7861 is tak
 4. **Test the model**: a minimal streaming chat, so you know it works before wiring it into other tools.
 5. **Next steps**: ready-to-copy commands for the terminal, Open WebUI, VS Code (Continue) and the OpenAI-compatible API.
 
-The interface is in English and French (picked from your browser language, switchable at the top), works on phones, and follows your light or dark system theme.
+The interface is in English, French, German, Spanish, Italian, Portuguese and Russian (picked from your browser language, switchable with the language menu at the top), works on phones, and follows your light or dark system theme.
 
 ## Command line
 
@@ -217,7 +217,7 @@ tests/
 
 The catalogue changes every few weeks, and pull requests to keep it current are the most useful contribution.
 
-1. Edit `local_ai_setup/catalog.json`: tag, download size from the ollama.com tags page, `usage_gb` if the page shows a memory range, parameters (`params_b`, `active_b`, `moe`), layer count, maximum context, uses and a one-line note in English and French.
+1. Edit `local_ai_setup/catalog.json`: tag, download size from the ollama.com tags page, `usage_gb` if the page shows a memory range, parameters (`params_b`, `active_b`, `moe`), layer count, maximum context, uses and a one-line note in the 7 languages (en, fr, de, es, it, pt, ru; English is required).
 2. Update `last_updated`.
 3. Run `python3 -m unittest` (the catalogue is validated by the tests).
 
